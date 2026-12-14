@@ -1,0 +1,19 @@
+
+name: GitHub cron isolation test
+
+"on":
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify scheduled execution
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "UTC: $(date -u)"
